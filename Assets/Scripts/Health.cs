@@ -7,8 +7,6 @@ public class Health : IDamagable
 
     private int _value;
 
-    public event Action Damaged;
-    public event Action Healed;
     public event Action Died;
 
     public Health(int minValue, int maxValue)
@@ -32,7 +30,6 @@ public class Health : IDamagable
         }
 
         _value = Math.Max(_value - damage, MinValue);
-        Damaged?.Invoke();
 
         if (_value == MinValue)
         {
@@ -50,7 +47,6 @@ public class Health : IDamagable
         }
 
         _value = Math.Min(_value + healValue, MaxValue);
-        Healed?.Invoke();
 
         return true;
     }
