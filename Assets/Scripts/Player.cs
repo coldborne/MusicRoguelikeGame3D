@@ -5,8 +5,8 @@ using UnityEngine;
 [RequireComponent(typeof(Rotator))]
 public class Player : MonoBehaviour, IDamagable
 {
-    [SerializeField] private readonly int MinHealth;
-    [SerializeField] private readonly int MaxHealth;
+    [SerializeField] private int _minHealth;
+    [SerializeField] private int _maxHealth;
     [SerializeField] private InputReader _inputReader;
 
     [SerializeField] private float _lookSensivity = 0.15f;
@@ -26,7 +26,7 @@ public class Player : MonoBehaviour, IDamagable
         _mover = GetComponent<Mover>();
         _rotator = GetComponent<Rotator>();
 
-        _health = new Health(MinHealth, MaxHealth);
+        _health = new Health(_minHealth, _maxHealth);
     }
 
     private void OnEnable()
