@@ -1,6 +1,6 @@
 using System;
 
-public class Health
+public class Health : IDamagable
 {
     private readonly int MinValue;
     private readonly int MaxValue;
@@ -24,7 +24,7 @@ public class Health
         _value = MaxValue;
     }
 
-    public bool TryDamage(int damage)
+    public bool TryGetDamage(int damage)
     {
         if (damage < 0)
         {
