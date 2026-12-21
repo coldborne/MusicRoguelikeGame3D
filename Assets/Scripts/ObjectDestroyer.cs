@@ -1,9 +1,27 @@
+using System;
 using UnityEngine;
 
 public class ObjectDestroyer : MonoBehaviour
 {
-    public void DestroyObject(GameObject destroyableObject)
+    [SerializeField] private Player _player;
+
+    private void OnEnable()
     {
-        Destroy(destroyableObject.gameObject);
+        _player.Died += DestroyPlayer;
+    }
+
+    private void OnDisable()
+    {
+        _player.Died -= DestroyPlayer;
+    }
+
+    public void DestroyGameObject(GameObject destroyableObject)
+    {
+        Destroy(destroyableObject);
+    }
+
+    private void DestroyPlayer()
+    {
+        DestroyGameObject(_player.gameObject);
     }
 }
