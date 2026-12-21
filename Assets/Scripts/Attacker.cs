@@ -3,17 +3,7 @@ using UnityEngine;
 
 public class Attacker : MonoBehaviour
 {
-    private int _damage;
-
-    public void Init(int damage)
-    {
-        if (damage < 0)
-        {
-            throw new ArgumentOutOfRangeException();
-        }
-
-        _damage = damage;
-    }
+    [SerializeField, Min(1)] private int _damage;
 
     public bool Attack(IDamagable target)
     {
