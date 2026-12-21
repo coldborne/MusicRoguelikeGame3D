@@ -1,9 +1,12 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Mover))]
 [RequireComponent(typeof(Rotator))]
-public class Player : MonoBehaviour
+public class Player : MonoBehaviour, IDamagable
 {
+    [SerializeField] private readonly int MinHealth;
+    [SerializeField] private readonly int MaxHealth;
     [SerializeField] private InputReader _inputReader;
 
     [SerializeField] private float _lookSensivity = 0.15f;
@@ -12,27 +15,63 @@ public class Player : MonoBehaviour
     private Rotator _rotator;
     private Vector2 _inputDirection;
 
+    private Health _health;
+
+    public event Action Damaged;
+    public event Action Healed;
+    public event Action Died;
+
     private void Awake()
     {
         _mover = GetComponent<Mover>();
         _rotator = GetComponent<Rotator>();
+
+        _health = new Health(MinHealth, MaxHealth);
     }
 
     private void OnEnable()
     {
         _inputReader.MoveDirectionChangingButtonPressed += ChangeInputMoveDirection;
         _inputReader.LookDeltaChangingButtonPressed += Turn;
+
+        _health.Died += Die;
     }
 
     private void OnDisable()
     {
         _inputReader.MoveDirectionChangingButtonPressed -= ChangeInputMoveDirection;
         _inputReader.LookDeltaChangingButtonPressed += Turn;
+
+        _health.Died -= Die;
     }
 
     private void Update()
     {
         Move();
+    }
+
+    public bool TryGetDamage(int damage)
+    {
+        bool isDamaged = _health.TryGetDamage(damage);
+
+        if (isDamaged)
+        {
+            Damaged?.Invoke();
+        }
+
+        return isDamaged;
+    }
+
+    public bool TryHeal(int healValue)
+    {
+        bool canHeal = _health.TryHeal(healValue);
+
+        if (canHeal)
+        {
+            Healed?.Invoke();
+        }
+
+        return canHeal;
     }
 
     private void Move()
@@ -46,6 +85,11 @@ public class Player : MonoBehaviour
     private void Turn(Vector2 lookDelta)
     {
         _rotator.Rotate(lookDelta.x * _lookSensivity);
+    }
+
+    private void Die()
+    {
+        Died?.Invoke();
     }
 
     private void ChangeInputMoveDirection(Vector2 inputDirection)
