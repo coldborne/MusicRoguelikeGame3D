@@ -40,7 +40,7 @@ public class Player : MonoBehaviour, IDamagable
     private void OnDisable()
     {
         _inputReader.MoveDirectionChangingButtonPressed -= ChangeInputMoveDirection;
-        _inputReader.LookDeltaChangingButtonPressed += Turn;
+        _inputReader.LookDeltaChangingButtonPressed -= Turn;
 
         _health.Died -= Die;
     }
