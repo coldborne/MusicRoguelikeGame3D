@@ -9,8 +9,8 @@ public class InputReader : MonoBehaviour
     [SerializeField] private InputActionReference _attackAction;
 
     public event Action<Vector2> AttackButtonPressed;
-    public event Action<Vector2> MoveDirectionChanged;
-    public event Action<Vector2> LookDeltaReceived;
+    public event Action<Vector2> MoveDirectionChangingButtonPressed;
+    public event Action<Vector2> LookDeltaChangingButtonPressed;
 
     private Vector2 _moveDirection;
 
@@ -59,7 +59,7 @@ public class InputReader : MonoBehaviour
         if (direction != _moveDirection)
         {
             _moveDirection = direction;
-            MoveDirectionChanged?.Invoke(_moveDirection);
+            MoveDirectionChangingButtonPressed?.Invoke(_moveDirection);
         }
     }
 
@@ -69,7 +69,7 @@ public class InputReader : MonoBehaviour
 
         if (lookDelta != Vector2.zero)
         {
-            LookDeltaReceived?.Invoke(lookDelta);
+            LookDeltaChangingButtonPressed?.Invoke(lookDelta);
         }
     }
 }
