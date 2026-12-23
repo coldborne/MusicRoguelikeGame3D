@@ -7,10 +7,12 @@ public class InputReader : MonoBehaviour
     [SerializeField] private InputActionReference _moveAction;
     [SerializeField] private InputActionReference _lookAction;
     [SerializeField] private InputActionReference _attackAction;
+    [SerializeField] private InputActionReference _interactAction;
 
     public event Action<Vector2> AttackButtonPressed;
     public event Action<Vector2> MoveDirectionChangingButtonPressed;
     public event Action<Vector2> LookDeltaChangingButtonPressed;
+    public event Action InteractButtonPressed;
 
     private Vector2 _moveDirection;
 
@@ -19,6 +21,7 @@ public class InputReader : MonoBehaviour
         ReadPointer();
         ReadMoveDirection();
         ReadLookDelta();
+        ReadInteraction();
     }
 
     private void OnEnable()
@@ -26,6 +29,7 @@ public class InputReader : MonoBehaviour
         _moveAction.action.Enable();
         _lookAction.action.Enable();
         _attackAction.action.Enable();
+        _interactAction.action.Enable();
     }
 
     private void OnDisable()
@@ -33,6 +37,7 @@ public class InputReader : MonoBehaviour
         _moveAction.action.Disable();
         _lookAction.action.Disable();
         _attackAction.action.Disable();
+        _interactAction.action.Disable();
     }
 
     private void ReadPointer()
@@ -70,6 +75,14 @@ public class InputReader : MonoBehaviour
         if (lookDelta != Vector2.zero)
         {
             LookDeltaChangingButtonPressed?.Invoke(lookDelta);
+        }
+    }
+
+    private void ReadInteraction()
+    {
+        if (_interactAction.action.WasPressedThisFrame())
+        {
+            InteractButtonPressed?.Invoke();
         }
     }
 }
