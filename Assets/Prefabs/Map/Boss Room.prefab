@@ -951,7 +951,8 @@ MonoBehaviour:
   _enemyCount: 3
   _enemyPrefabs:
   - {fileID: 716017999888669988, guid: c41c8b4080fdecb71dad4e819ccffe40, type: 3}
-  _spawnPoints: []
+  _spawnPoints:
+  - {fileID: 3726681363218116507}
   _enemiesContainer: {fileID: 302620433095305566}
   _doorwayClearance: 3
 --- !u!65 &85817095360790449
