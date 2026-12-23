@@ -8,30 +8,24 @@ public class RoomBattle : MonoBehaviour
     [SerializeField] private int _enemyCount = 3;
     [SerializeField] private Enemy[] _enemyPrefabs;
 
+    [SerializeField] private Transform[] _spawnPoints;
+    [SerializeField] private Transform _enemiesContainer;
+
     [SerializeField, Min(0f)] private float _doorwayClearance = 3f;
 
-    private Enemy[] _enemies;
     private List<Enemy> _aliveEnemies;
     private bool _isStarted;
 
     private void Awake()
     {
-        Enemy enemyPrefab;
-        Enemy enemy;
-        int enemyIndex;
+        _aliveEnemies = new List<Enemy>();
 
-        _enemies = new Enemy[_enemyCount];
-
-        for (int i = 0; i < _enemyCount; i++)
+        foreach (Transform spawnPoint in _spawnPoints.Shuffle().Take(_enemyCount))
         {
-            enemyIndex = Random.Range(0, _enemyPrefabs.Length);
-            enemyPrefab = _enemyPrefabs[enemyIndex];
-
-            enemy = Instantiate(enemyPrefab);
-            _enemies[i] = enemy;
+            Enemy enemyPrefab = _enemyPrefabs[Random.Range(0, _enemyPrefabs.Length)];
+            Enemy enemy = Instantiate(enemyPrefab, spawnPoint.position, spawnPoint.rotation, _enemiesContainer);
+            _aliveEnemies.Add(enemy);
         }
-
-        _aliveEnemies = new List<Enemy>(_enemies);
     }
 
     private void OnEnable()
