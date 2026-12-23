@@ -10,9 +10,6 @@ public class Room : MonoBehaviour
 
     public event Action<Room> Cleared;
 
-    public IEnumerable<Doorway> ConnectedDoorways => _doorways.Where(doorway => doorway.IsConnected);
-    public IEnumerable<Doorway> FreeDoorways => _doorways.Where(doorway => doorway.IsConnected == false);
-
     public int FromStartDistance { get; private set; }
     public bool IsCleared { get; private set; }
 
@@ -35,7 +32,7 @@ public class Room : MonoBehaviour
 
     public void OpenDoors()
     {
-        foreach (Doorway doorway in ConnectedDoorways)
+        foreach (Doorway doorway in GetConnectedDoorways())
         {
             doorway.OpenDoor();
         }
@@ -43,10 +40,40 @@ public class Room : MonoBehaviour
 
     public void CloseDoors()
     {
-        foreach (Doorway doorway in ConnectedDoorways)
+        foreach (Doorway doorway in GetConnectedDoorways())
         {
             doorway.CloseDoor();
         }
+    }
+
+    public Doorway[] GetConnectedDoorways()
+    {
+        List<Doorway> connectedDoorways = new List<Doorway>();
+
+        foreach (Doorway doorway in _doorways)
+        {
+            if (doorway.IsConnected)
+            {
+                connectedDoorways.Add(doorway);
+            }
+        }
+
+        return connectedDoorways.ToArray();
+    }
+
+    public Doorway[] GetFreeDoorways()
+    {
+        List<Doorway> freeDoorways = new List<Doorway>();
+
+        foreach (Doorway doorway in _doorways)
+        {
+            if (doorway.IsConnected == false)
+            {
+                freeDoorways.Add(doorway);
+            }
+        }
+
+        return freeDoorways.ToArray();
     }
 
     public Bounds GetBounds(Vector3 position, Quaternion rotation)
