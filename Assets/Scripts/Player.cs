@@ -3,6 +3,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(Mover))]
 [RequireComponent(typeof(Rotator))]
+[RequireComponent(typeof(Inventory))]
 public class Player : MonoBehaviour, IDamagable
 {
     [SerializeField] private int _minHealth;
@@ -17,6 +18,8 @@ public class Player : MonoBehaviour, IDamagable
 
     private Health _health;
 
+    private Inventory _inventory;
+
     public event Action Damaged;
     public event Action Healed;
     public event Action Died;
@@ -25,6 +28,7 @@ public class Player : MonoBehaviour, IDamagable
     {
         _mover = GetComponent<Mover>();
         _rotator = GetComponent<Rotator>();
+        _inventory = GetComponent<Inventory>();
 
         _health = new Health(_minHealth, _maxHealth);
     }
@@ -72,6 +76,17 @@ public class Player : MonoBehaviour, IDamagable
         }
 
         return canHeal;
+    }
+
+    public void Take(Item item)
+    {
+        if (item is HealingItem healingItem)
+        {
+            TryHeal(healingItem.HealValue);
+            return;
+        }
+
+        _inventory.Add(item);
     }
 
     private void Move()
