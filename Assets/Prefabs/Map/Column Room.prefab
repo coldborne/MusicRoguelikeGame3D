@@ -322,10 +322,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomBattle
   _room: {fileID: 618363430625846257}
-  _enemies:
-  - {fileID: 419929227039677452}
-  - {fileID: 352437937618377384}
-  - {fileID: 1139904244967083156}
+  _enemyCount: 3
+  _enemyPrefabs:
+  - {fileID: 716017999888669988, guid: c41c8b4080fdecb71dad4e819ccffe40, type: 3}
   _doorwayClearance: 3
 --- !u!65 &289108839486928535
 BoxCollider:
@@ -2068,17 +2067,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 190815307903187778, guid: c41c8b4080fdecb71dad4e819ccffe40, type: 3}
   m_PrefabInstance: {fileID: 449812735704650160}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1139904244967083156 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 716017999888669988, guid: c41c8b4080fdecb71dad4e819ccffe40, type: 3}
-  m_PrefabInstance: {fileID: 449812735704650160}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9e6dd668bed44a6b8a654b13e25ba22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
 --- !u!1001 &635431353718023524
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2217,17 +2205,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c41c8b4080fdecb71dad4e819ccffe40, type: 3}
---- !u!114 &419929227039677452 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 716017999888669988, guid: c41c8b4080fdecb71dad4e819ccffe40, type: 3}
-  m_PrefabInstance: {fileID: 881630187155308840}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9e6dd668bed44a6b8a654b13e25ba22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
 --- !u!4 &1052088012036504170 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 190815307903187778, guid: c41c8b4080fdecb71dad4e819ccffe40, type: 3}
@@ -2290,17 +2267,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c41c8b4080fdecb71dad4e819ccffe40, type: 3}
---- !u!114 &352437937618377384 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 716017999888669988, guid: c41c8b4080fdecb71dad4e819ccffe40, type: 3}
-  m_PrefabInstance: {fileID: 940076927366662028}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9e6dd668bed44a6b8a654b13e25ba22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
 --- !u!4 &1129905972634827982 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 190815307903187778, guid: c41c8b4080fdecb71dad4e819ccffe40, type: 3}

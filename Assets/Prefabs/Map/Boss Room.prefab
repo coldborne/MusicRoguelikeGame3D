@@ -948,8 +948,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomBattle
   _room: {fileID: 796986418284710308}
-  _enemies:
-  - {fileID: 120777378272175145}
+  _enemyCount: 3
+  _enemyPrefabs:
+  - {fileID: 716017999888669988, guid: c41c8b4080fdecb71dad4e819ccffe40, type: 3}
   _doorwayClearance: 3
 --- !u!65 &85817095360790449
 BoxCollider:
@@ -1126,17 +1127,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c41c8b4080fdecb71dad4e819ccffe40, type: 3}
---- !u!114 &120777378272175145 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 716017999888669988, guid: c41c8b4080fdecb71dad4e819ccffe40, type: 3}
-  m_PrefabInstance: {fileID: 595276632260262157}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9e6dd668bed44a6b8a654b13e25ba22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
 --- !u!4 &785651032233345615 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 190815307903187778, guid: c41c8b4080fdecb71dad4e819ccffe40, type: 3}
