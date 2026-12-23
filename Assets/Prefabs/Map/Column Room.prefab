@@ -1045,6 +1045,7 @@ Transform:
   - {fileID: 195517867737710771}
   - {fileID: 355334676474802419}
   - {fileID: 2003652608669821084}
+  - {fileID: 1005710515554653935}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &618363430625846257
@@ -2297,3 +2298,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 180071711537544475, guid: 99b1be732226ee34afbe7354d7dde241, type: 3}
   m_PrefabInstance: {fileID: 1083671846971434836}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &426734084787721049
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1005710515554653935}
+  - component: {fileID: 751191551547394186}
+  m_Layer: 0
+  m_Name: Reward
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1005710515554653935
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 426734084787721049}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 596000287094858033}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &751191551547394186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 426734084787721049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2818dea42870a858bff11ba8addaaca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomReward
+  _room: {fileID: 618363430625846257}
+  _chestPrefab: {fileID: 885211493936611200, guid: f2ab68fac8b798413bd9603a55856366, type: 3}
+  _chestChance: 1
+  _isChestVisibleBeforeClearing: 0
+  _requiredSpace: {x: 1.6, y: 1, z: 1.6}
