@@ -5,6 +5,7 @@ public class Doorway : MonoBehaviour
     [SerializeField] private Door _door;
     [SerializeField] private Wall _wall;
 
+    [field: System.NonSerialized]
     public bool IsConnected { get; private set; }
 
     public void Connect()
