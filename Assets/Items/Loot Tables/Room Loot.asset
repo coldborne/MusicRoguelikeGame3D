@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2add86af0a2e806f2d76ff89f4577c5, type: 3}
+  m_Name: Room Loot
+  m_EditorClassIdentifier: Assembly-CSharp::LootTable
+  _items:
+  - {fileID: 11400000, guid: b856241d0ad03fb61f91f7aa478d6ffe, type: 2}
+  - {fileID: 11400000, guid: b09bb0936fe81bba3cd05d49161f65a5, type: 2}
+  - {fileID: 11400000, guid: ca9a6a58f6505de27d044634187f3b9b, type: 2}
+  - {fileID: 11400000, guid: 75599029e97f0e6c353ca9b6ad6ea396, type: 2}
+  - {fileID: 11400000, guid: 96c2b2022d0c8b80fba808c396bfae0f, type: 2}
+  - {fileID: 11400000, guid: b7b5426b310164771b5020ecacc1ac16, type: 2}
+  - {fileID: 11400000, guid: 5cabd35a292e7a2a4f5d4c37dd666ac0, type: 2}
+  - {fileID: 11400000, guid: 4e283731fd3a160ab410f1bbe031ec36, type: 2}
+  - {fileID: 11400000, guid: 8120193d6dfea564929ffec5789df828, type: 2}
