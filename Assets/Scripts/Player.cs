@@ -3,6 +3,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(Mover))]
 [RequireComponent(typeof(Rotator))]
+[RequireComponent(typeof(Interactor))]
 [RequireComponent(typeof(Inventory))]
 public class Player : MonoBehaviour, IDamagable
 {
@@ -14,6 +15,7 @@ public class Player : MonoBehaviour, IDamagable
 
     private Mover _mover;
     private Rotator _rotator;
+    private Interactor _interactor;
     private Vector2 _inputDirection;
 
     private Health _health;
@@ -28,6 +30,7 @@ public class Player : MonoBehaviour, IDamagable
     {
         _mover = GetComponent<Mover>();
         _rotator = GetComponent<Rotator>();
+        _interactor = GetComponent<Interactor>();
         _inventory = GetComponent<Inventory>();
 
         _health = new Health(_minHealth, _maxHealth);
@@ -37,6 +40,7 @@ public class Player : MonoBehaviour, IDamagable
     {
         _inputReader.MoveDirectionChangingButtonPressed += ChangeInputMoveDirection;
         _inputReader.LookDeltaChangingButtonPressed += Turn;
+        _inputReader.InteractButtonPressed += Interact;
 
         _health.Died += Die;
     }
@@ -45,6 +49,7 @@ public class Player : MonoBehaviour, IDamagable
     {
         _inputReader.MoveDirectionChangingButtonPressed -= ChangeInputMoveDirection;
         _inputReader.LookDeltaChangingButtonPressed -= Turn;
+        _inputReader.InteractButtonPressed -= Interact;
 
         _health.Died -= Die;
     }
@@ -100,6 +105,11 @@ public class Player : MonoBehaviour, IDamagable
     private void Turn(Vector2 lookDelta)
     {
         _rotator.Rotate(lookDelta.x * _lookSensivity);
+    }
+
+    private void Interact()
+    {
+        _interactor.Interact(this);
     }
 
     private void Die()
