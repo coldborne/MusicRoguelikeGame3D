@@ -12,10 +12,17 @@ public abstract class Chest : MonoBehaviour, IInteractable
     [SerializeField, Min(0f)] private float _dropHeight = 0.8f;
     [SerializeField, Min(0f)] private float _dropAngleStep = 40f;
 
+    private IReadOnlyList<Item> _items;
+
     public event Action<Chest> Opened;
 
     public bool IsOpened { get; private set; }
     public bool IsLocked { get; private set; }
+
+    private void Awake()
+    {
+        _items = CreateItems();
+    }
 
     public void Lock()
     {
@@ -29,6 +36,11 @@ public abstract class Chest : MonoBehaviour, IInteractable
 
     public void Interact(Player player)
     {
+        if (IsOpened)
+        {
+            return;
+        }
+
         if (IsLocked)
         {
             Debug.Log("Сундук заперт: сначала нужно зачистить комнату");
@@ -45,7 +57,7 @@ public abstract class Chest : MonoBehaviour, IInteractable
         IsOpened = true;
         _lid.localRotation = Quaternion.Euler(_openedLidAngle, 0f, 0f);
 
-        DropItems(CreateItems());
+        DropItems(_items);
         Opened?.Invoke(this);
     }
 
