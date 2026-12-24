@@ -29,45 +29,42 @@ public class RoomReward : MonoBehaviour
         _room.Cleared -= GiveReward;
     }
 
-    private void Start()
+    private void CreateChest()
     {
-        if (_isChestVisibleBeforeClearing && IsChestDropped())
+        _chest = Instantiate(_chestPrefab, transform.position, transform.rotation, transform);
+
+        if (_isChestVisibleBeforeClearing)
         {
-            CreateChest();
             _chest.Lock();
+        }
+        else
+        {
+            _chest.gameObject.SetActive(false);
         }
     }
 
     private void GiveReward(Room room)
     {
-        if (_isChestVisibleBeforeClearing)
+        if (_chest == null)
         {
-            UnlockChest();
+            return;
         }
-        else if (IsChestDropped())
-        {
-            StartCoroutine(CreateChestWhenSpaceIsFree());
-        }
-    }
 
-    private void UnlockChest()
-    {
-        if (_chest != null)
+        if (_isChestVisibleBeforeClearing)
         {
             _chest.Unlock();
         }
+        else
+        {
+            StartCoroutine(ShowChestWhenSpaceIsFree());
+        }
     }
 
-    private bool IsChestDropped()
-    {
-        return _chestChance > 0f && Random.value <= _chestChance;
-    }
-
-    private IEnumerator CreateChestWhenSpaceIsFree()
+    private IEnumerator ShowChestWhenSpaceIsFree()
     {
         yield return new WaitWhile(IsSpaceOccupied);
 
-        CreateChest();
+        _chest.gameObject.SetActive(true);
     }
 
     private bool IsSpaceOccupied()
@@ -78,10 +75,5 @@ public class RoomReward : MonoBehaviour
 
         return Physics.CheckBox(
             center, _requiredSpace / 2f, transform.rotation, Physics.AllLayers, QueryTriggerInteraction.Ignore);
-    }
-
-    private void CreateChest()
-    {
-        _chest = Instantiate(_chestPrefab, transform.position, transform.rotation, transform);
     }
 }
