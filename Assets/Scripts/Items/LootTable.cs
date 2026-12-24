@@ -29,12 +29,13 @@ public class LootTable : ScriptableObject
         Rarity rarity = GetRandomRarity(rarities);
         List<Item> suitableItems = availableItems.Where(item => item.Rarity == rarity).ToList();
 
-        return suitableItems[Random.Range(0, suitableItems.Count)];
+        int itemIndex = GameRandom.Instance.Range(0, suitableItems.Count);
+        return suitableItems[itemIndex];
     }
 
     private Rarity GetRandomRarity(List<Rarity> rarities)
     {
-        float randomWeight = Random.Range(0f, rarities.Sum(rarity => rarity.Weight));
+        float randomWeight = GameRandom.Instance.Range(0f, rarities.Sum(rarity => rarity.Weight));
 
         foreach (Rarity rarity in rarities)
         {
