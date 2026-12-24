@@ -11,6 +11,14 @@ public class RoomReward : MonoBehaviour
 
     private Chest _chest;
 
+    private void Awake()
+    {
+        if (GameRandom.Instance.IsLucky(_chestChance))
+        {
+            CreateChest();
+        }
+    }
+
     private void OnEnable()
     {
         _room.Cleared += GiveReward;
