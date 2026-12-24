@@ -22,7 +22,8 @@ public class RoomBattle : MonoBehaviour
 
         foreach (Transform spawnPoint in _spawnPoints.Shuffle().Take(_enemyCount))
         {
-            Enemy enemyPrefab = _enemyPrefabs[Random.Range(0, _enemyPrefabs.Length)];
+            int enemyPrefabIndex = GameRandom.Instance.Range(0, _enemyPrefabs.Length);
+            Enemy enemyPrefab = _enemyPrefabs[enemyPrefabIndex];
             Enemy enemy = Instantiate(enemyPrefab, spawnPoint.position, spawnPoint.rotation, _enemiesContainer);
             _aliveEnemies.Add(enemy);
         }
